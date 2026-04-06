@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafbfc;
+  --foreground: #0f172a;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --muted: #64748b;
+  --card: #ffffff;
+  --border: rgba(15, 23, 42, 0.08);
 }
 
 @theme inline {
@@ -14,13 +19,177 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #030712;
+    --foreground: #f8fafc;
+    --accent: #818cf8;
+    --accent-hover: #a5b4fc;
+    --muted: #94a3b8;
+    --card: #0f172a;
+    --border: rgba(248, 250, 252, 0.08);
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompto-mood-idle .prompto-body,
+  .prompto-mood-speaking .prompto-body,
+  .prompto-mood-celebration .prompto-body,
+  .prompto-mood-speaking .prompto-eye {
+    animation: none !important;
+  }
+
+  .btn-press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* —— Prompto mascot —— */
+.prompto-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  will-change: transform;
+}
+
+.prompto-caption {
+  letter-spacing: 0.02em;
+}
+
+.prompto-body {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 45% 55% 52% 48% / 48% 46% 54% 52%;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #1e1b4b));
+  box-shadow:
+    0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent),
+    inset 0 -2px 8px rgb(0 0 0 / 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 60%;
+  transition: transform 320ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.prompto-mood-idle .prompto-body {
+  animation: prompto-idle 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.prompto-mood-speaking .prompto-body {
+  animation: prompto-speaking 1.35s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.prompto-mood-celebration .prompto-body {
+  animation: prompto-celebrate 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) 2 both;
+}
+
+.prompto-face {
+  position: relative;
+  width: 58%;
+  height: 42%;
+}
+
+.prompto-eye {
+  position: absolute;
+  top: 20%;
+  width: 0.45rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+.prompto-eye-l {
+  left: 8%;
+}
+
+.prompto-eye-r {
+  right: 8%;
+}
+
+.prompto-mood-speaking .prompto-eye {
+  animation: prompto-blink 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.prompto-mouth {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 40%;
+  height: 0.2rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.88);
+}
+
+.prompto-mood-celebration .prompto-mouth {
+  width: 52%;
+  height: 0.35rem;
+  bottom: -2px;
+}
+
+@keyframes prompto-idle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
+@keyframes prompto-speaking {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-3px) scale(1.06);
+  }
+  70% {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+@keyframes prompto-celebrate {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-14px) rotate(-6deg) scale(1.08);
+  }
+  55% {
+    transform: translateY(4px) rotate(5deg) scale(0.96);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes prompto-blink {
+  0%,
+  44%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Button press micro-interaction (use with Tailwind where possible) */
+.btn-press {
+  transition:
+    transform 140ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    box-shadow 140ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
 }
